@@ -9,8 +9,9 @@ impl Spade {
         _: &LanguageServerId,
         worktree: &zed::Worktree,
     ) -> zed::Result<String> {
-        worktree
-            .which("spade-language-server")
+        option_env!("SPADE_LANGUAGE_SERVER")
+            .map(String::from)
+            .or_else(|| worktree.which("spade-language-server"))
             .ok_or_else(|| "spade-language-server is not installed. Install Rust toolchain and install lsp:\n\
                             cargo install --git https://gitlab.com/spade-lang/spade spade-language-server --tag v<spade-version>".into())
     }
